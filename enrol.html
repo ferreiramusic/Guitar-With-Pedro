@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Enrol — Guitar with Pedro Ferreira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <span></span>
+    <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="lessons.html">Lessons</a></li>
+      <li><a href="enrol.html" class="active">Enrol</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section style="padding-top:5rem;">
+  <div class="container">
+    <div class="section-head" style="max-width:none;">
+      <div class="eyebrow">Enrolment</div>
+      <h2>Begin your musical journey</h2>
+      <p style="white-space:nowrap;">Fill out the form below and I'll be in touch shortly to schedule your first lesson.</p>
+    </div>
+
+    <div class="form-wrap">
+      <form id="enrolForm" onsubmit="return handleSubmit(event)">
+        <input type="hidden" name="access_key" value="39d922a1-5e31-4cbb-b0fa-60e23da9c24c" />
+        <input type="hidden" name="subject" value="New guitar lesson enrolment" />
+        <input type="hidden" name="from_name" value="Guitar with Pedro Ferreira" />
+        <input type="checkbox" name="botcheck" style="display:none" />
+
+        <div class="eyebrow" style="margin-bottom:1.25rem;">Student Details</div>
+        <div class="form-row">
+          <div class="field">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName" required />
+          </div>
+          <div class="field">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="age">Age</label>
+            <select id="age" name="age" required>
+              <option value="">Select…</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="level">Experience Level</label>
+            <select id="level" name="level" required>
+              <option value="">Select…</option>
+              <option>Complete beginner</option>
+              <option>Some experience</option>
+              <option>Intermediate</option>
+              <option>Returning after a break</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="school">School <span style="text-transform:none;color:var(--muted);font-weight:400;">(if applicable)</span></label>
+          <input type="text" id="school" name="school" />
+        </div>
+
+        <div class="eyebrow" style="margin:2rem 0 1.25rem;">Contact Details</div>
+        <div class="field">
+          <label for="contactName">Parent / Guardian Name <span style="text-transform:none;color:var(--muted);font-weight:400;">(if student is under 18)</span></label>
+          <input type="text" id="contactName" name="contactName" />
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" required />
+          </div>
+        </div>
+
+        <div class="eyebrow" style="margin:2rem 0 1.25rem;">Your Goals</div>
+        <div class="field">
+          <label for="goals">Goals & Interests</label>
+          <textarea id="goals" name="goals" placeholder="What bands do you like? What style of music do you want to learn? Any specific goals?"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:1rem;">Submit Enrolment</button>
+      </form>
+
+      <p style="text-align:center;margin-top:1.5rem;font-size:0.85rem;color:var(--muted);">Prefer email? Reach out directly at <a href="mailto:ferreira.music@icloud.com">ferreira.music@icloud.com</a></p>
+
+      <div class="form-success" id="formSuccess">
+        <h3>Thanks for submitting — I'll be in touch shortly.</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <a href="index.html" class="logo"><img src="main-logo.png" alt="Guitar with Pedro Ferreira" /></a>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="termsModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-labelledby="termsTitle">
+    <button class="modal-close" onclick="closeTerms()" aria-label="Close">×</button>
+    <h3 id="termsTitle">Lesson Terms & Conditions</h3>
+    <p>Just a few simple things to keep lessons running smoothly for everyone. By ticking the box below, students and guardians acknowledge and agree to the following:</p>
+    <ul class="modal-list">
+      <li>Students/guardians are agreeing to attend weekly lessons.</li>
+      <li><strong>No lock-ins</strong> — you're welcome to pause or stop lessons whenever you need to.</li>
+      <li>I hold a current <strong>Working With Children Check</strong>, and parents are always welcome to sit in on lessons — especially for younger students.</li>
+      <li><strong>School holidays</strong> — lessons are available right through the holidays for anyone who'd like to keep going. If you'd prefer a break, then this is fine too.</li>
+      <li>Need to <strong>cancel</strong>? Just send me a text or give me a call with at least <strong>24 hours' notice</strong>. If someone's unwell on the day, let me know as early as you can.</li>
+      <li>Lessons run <strong>back-to-back</strong>, so if a student arrives late I won't be able to make up the time — but we'll make the most of whatever's left!</li>
+      <li>The fee for lessons is <strong>$35 for 30 minutes</strong>, payable on the day of the lesson.</li>
+      <li>Payment is by <strong>EFT</strong>; students/guardians will receive an invoice on the day of the scheduled lesson.</li>
+      <li>Uncancelled lessons will still need to be paid for.</li>
+    </ul>
+    <div class="check-row" style="margin-top:1.5rem;">
+      <input type="checkbox" id="termsCheck" onchange="document.getElementById('agreeBtn').disabled = !this.checked" />
+      <label for="termsCheck">I have read and agree to the lesson terms and conditions above.</label>
+    </div>
+    <div style="display:flex;gap:0.75rem;margin-top:1.5rem;">
+      <button type="button" class="btn btn-outline" onclick="closeTerms()" style="flex:1;">Cancel</button>
+      <button type="button" id="agreeBtn" class="btn btn-primary" disabled onclick="confirmSubmit()" style="flex:1;">Agree & Submit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function populateAges() {
+  var sel = document.getElementById('age');
+  for (var i = 4; i <= 90; i++) {
+    var o = document.createElement('option');
+    o.value = i; o.textContent = i;
+    sel.appendChild(o);
+  }
+})();
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('termsModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  return false;
+}
+function closeTerms() {
+  document.getElementById('termsModal').classList.remove('show');
+  document.body.style.overflow = '';
+}
+function confirmSubmit() {
+  var form = document.getElementById('enrolForm');
+  var btn = document.getElementById('agreeBtn');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+
+  var data = new FormData(form);
+  data.append('agreedToTerms', 'Yes');
+
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: data
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(res) {
+    if (res.success) {
+      closeTerms();
+      form.style.display = 'none';
+      document.getElementById('formSuccess').classList.add('show');
+      window.scrollTo({ top: document.querySelector('.form-wrap').offsetTop - 80, behavior: 'smooth' });
+    } else {
+      throw new Error(res.message || 'Submission failed');
+    }
+  })
+  .catch(function() {
+    btn.disabled = false;
+    btn.textContent = 'Agree & Submit';
+    alert('Sorry — something went wrong sending your enrolment. Please try again or email ferreira.music@icloud.com directly.');
+  });
+}
+</script>
+
+</body>
+</html>
